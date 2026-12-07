@@ -2,7 +2,7 @@
 """Baut aus template.html eine einzelne, offline lauffähige index.html.
 
 - {{i:name}} oder {{i:name:klasse}}  -> Inline-SVG-Icon (Lucide, ISC-Lizenz)
-- /*FONTS*/                           -> eingebettete Schriften (Plus Jakarta Sans, OFL)
+- /*FONTS*/                           -> eingebettete Schriften (Plus Jakarta Sans + Cormorant Garamond, OFL)
 - {{poster}}                          -> eingebettetes Vorschaubild für das Video
 
 Aufruf:  python3 _src/build.py
@@ -22,10 +22,11 @@ faces = []
 for f in sorted((SRC / "fonts").glob("*.woff2")):
     m = re.search(r"latin-(\d+)-(normal|italic)", f.name)
     weight, style = m.group(1), m.group(2)
+    family = "Serif" if f.name.startswith("cormorant") else "Jakarta"
     b64 = base64.b64encode(f.read_bytes()).decode()
     faces.append(
-        "@font-face{font-family:'Jakarta';font-style:%s;font-weight:%s;font-display:block;"
-        "src:url(data:font/woff2;base64,%s) format('woff2')}" % (style, weight, b64)
+        "@font-face{font-family:'%s';font-style:%s;font-weight:%s;font-display:block;"
+        "src:url(data:font/woff2;base64,%s) format('woff2')}" % (family, style, weight, b64)
     )
 tpl = tpl.replace("/*FONTS*/", "\n".join(faces))
 
