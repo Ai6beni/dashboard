@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Jak;font-weight:400;src:url(../npm/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2)}
+@font-face{font-family:Jak;font-weight:500;src:url(../npm/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff2)}
+@font-face{font-family:Jak;font-weight:600;src:url(../npm/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2)}
+@font-face{font-family:Jak;font-weight:700;src:url(../npm/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2)}
+@font-face{font-family:Jak;font-weight:800;src:url(../npm/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2)}
+@font-face{font-family:Corm;font-weight:500;src:url(../npm/node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:Corm;font-weight:500;font-style:italic;src:url(../npm/node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2)}
+@font-face{font-family:Anton;src:url(../npm/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:DMS;src:url(../npm/node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2)}
+@font-face{font-family:DMS;font-style:italic;src:url(../npm/node_modules/@fontsource/dm-serif-display/files/dm-serif-display-latin-400-italic.woff2)}
+@font-face{font-family:Mono;font-weight:400;src:url(../npm/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2)}
+@font-face{font-family:Mono;font-weight:600;src:url(../npm/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#888;font-family:Jak}
+.c{width:1920px;height:1080px;position:relative;overflow:hidden;margin-bottom:20px}
+.abs{position:absolute}
+svg.s{display:block}
+
+/* ---------- 1 SWISS ROT ---------- */
+.v1{background:#fff}
+.v1 .red{left:0;top:0;width:1120px;height:1080px;background:#E3000F}
+.v1 h1{left:96px;top:300px;color:#fff;font-weight:800;font-size:200px;line-height:.86;letter-spacing:-.055em}
+.v1 .logo{left:96px;top:90px;display:flex;gap:22px;align-items:center;color:#fff;font-weight:700;font-size:30px;line-height:1.05}
+.v1 .logo svg{width:52px;height:74px}
+.v1 .tag{left:96px;bottom:90px;color:#fff;font-size:26px;font-weight:500;opacity:.85;letter-spacing:.02em}
+.v1 .side{left:1210px;top:96px;right:96px;bottom:96px;display:flex;flex-direction:column;justify-content:space-between}
+.v1 .row{display:grid;grid-template-columns:90px 1fr;border-top:3px solid #111;padding:22px 0 0;font-size:34px;font-weight:700;color:#111;letter-spacing:-.01em}
+.v1 .row span{font-weight:500;color:#E3000F}
+.v1 .row small{display:block;font-size:22px;font-weight:500;color:#666;margin-top:6px}
+.v1 .big{font-weight:800;font-size:140px;letter-spacing:-.05em;color:#111;line-height:1}
+.v1 .big i{font-style:normal;color:#E3000F}
+.v1 .leaf{right:96px;bottom:96px;width:64px;height:64px;color:#3E8E2F}
+
+/* ---------- 2 WALDGRÜN NACHT ---------- */
+.v2{background:radial-gradient(ellipse at 70% 40%,#22382B 0,#152219 55%,#0E1812 100%);color:#F1EADB}
+.v2 .frame{inset:40px;border:1px solid rgba(201,169,110,.45)}
+.v2 .frame2{inset:52px;border:1px solid rgba(201,169,110,.18)}
+.v2 .logo{left:130px;top:120px;display:flex;align-items:center;gap:18px;font-size:22px;letter-spacing:.32em;text-transform:uppercase;color:#C9A96E}
+.v2 .logo svg{width:34px;height:48px;color:#E3000F}
+.v2 .lbl{left:130px;top:400px;font-size:20px;letter-spacing:.45em;text-transform:uppercase;color:#C9A96E}
+.v2 h1{left:118px;top:440px;font-family:Corm;font-weight:500;font-size:190px;line-height:1;letter-spacing:-.01em}
+.v2 .sub{left:130px;top:660px;font-family:Corm;font-style:italic;font-size:58px;color:#C9A96E}
+.v2 .meta{left:130px;bottom:120px;font-size:20px;letter-spacing:.3em;text-transform:uppercase;color:rgba(241,234,219,.6)}
+.v2 .meta b{color:#E3000F;font-weight:700}
+.v2 svg.fern{right:60px;top:60px;width:820px;height:960px;color:#C9A96E}
+.v2 svg.fern path{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+
+/* ---------- 3 TYPO-POSTER ---------- */
+.v3{background:#F1EDE6;color:#141414}
+.v3 .l1,.v3 .l2{left:60px;font-family:Anton;font-size:430px;line-height:.86;letter-spacing:-.01em;white-space:nowrap}
+.v3 .l1{top:70px}
+.v3 .l2{top:440px;color:transparent;-webkit-text-stroke:4px #E3000F}
+.v3 .dot{width:120px;height:120px;border-radius:50%;background:#E3000F;left:1688px;top:118px}
+.v3 .st1{left:1180px;top:385px;transform:rotate(-6deg);background:#3E8E2F;color:#fff;font-weight:800;font-size:40px;padding:16px 34px;border-radius:60px;box-shadow:0 14px 30px -14px rgba(0,0,0,.4)}
+.v3 .st2{left:380px;top:420px;transform:rotate(4deg);background:#141414;color:#fff;font-weight:700;font-size:34px;padding:14px 30px;border-radius:60px}
+.v3 .foot{left:60px;right:60px;bottom:52px;display:flex;justify-content:space-between;align-items:center;border-top:3px solid #141414;padding-top:24px;font-weight:700;font-size:26px}
+.v3 .foot .logo{display:flex;align-items:center;gap:14px}
+.v3 .foot .logo svg{width:28px;height:40px;color:#E3000F}
+.v3 .foot span{font-weight:500;color:#555}
+
+/* ---------- 4 AURORA GLAS ---------- */
+.v4{background:#FBF7F4}
+.v4 .b{border-radius:50%;filter:blur(110px)}
+.v4 .b1{width:900px;height:900px;left:-200px;top:-300px;background:#FF3B3B;opacity:.55}
+.v4 .b2{width:800px;height:800px;right:-150px;top:-100px;background:#9CC58A;opacity:.6}
+.v4 .b3{width:900px;height:700px;left:500px;bottom:-400px;background:#FFB199;opacity:.7}
+.v4 .b4{width:500px;height:500px;right:300px;bottom:-100px;background:#E3000F;opacity:.35}
+.v4 .glass{left:360px;top:190px;width:1200px;height:700px;border-radius:48px;background:rgba(255,255,255,.38);backdrop-filter:blur(30px) saturate(1.3);
+  border:1.5px solid rgba(255,255,255,.75);box-shadow:0 60px 120px -50px rgba(120,20,20,.35),inset 0 1px 0 rgba(255,255,255,.9);padding:90px 100px}
+.v4 .glass svg{width:56px;height:80px;color:#E3000F}
+.v4 .glass .lbl{margin-top:44px;font-size:22px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#B3000C}
+.v4 .glass h1{margin-top:14px;font-weight:800;font-size:150px;letter-spacing:-.045em;line-height:1;color:#1A1A1A}
+.v4 .glass p{margin-top:22px;font-size:34px;color:#3a3a3a;font-weight:500}
+.v4 .chips{margin-top:50px;display:flex;gap:16px}
+.v4 .chips span{padding:14px 28px;border-radius:40px;background:rgba(255,255,255,.7);font-weight:700;font-size:24px;color:#1A1A1A;border:1px solid rgba(0,0,0,.06)}
+.v4 .chips span:first-child{background:#E3000F;color:#fff}
+
+/* ---------- 5 LANDSCHAFT ---------- */
+.v5{background:linear-gradient(180deg,#FCEFDF 0,#F9DCC4 55%,#F4C9AE 100%)}
+.v5 .sun{width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FF2A2A,#D9000F);left:1380px;top:120px;box-shadow:0 0 120px rgba(255,40,40,.45)}
+.v5 svg.hills{left:0;bottom:0;width:1920px;height:720px}
+.v5 .logo{left:120px;top:96px;display:flex;align-items:center;gap:16px;font-weight:700;font-size:26px;color:#1F3A26}
+.v5 .logo svg{width:34px;height:48px;color:#E3000F}
+.v5 .lbl{left:120px;top:250px;font-size:22px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#C2000D}
+.v5 h1{left:112px;top:290px;font-family:DMS;font-size:176px;line-height:.95;color:#1F3A26;letter-spacing:-.01em}
+.v5 h1 i{color:#C2000D}
+.v5 .sub{left:120px;top:490px;font-size:32px;font-weight:500;color:#3C5A40}
+
+/* ---------- 6 DARK DATA ---------- */
+.v6{background:#0C0C0E;color:#F2F2F2;font-family:Jak}
+.v6 .grid{inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:80px 80px}
+.v6 .logo{left:120px;top:96px;display:flex;align-items:center;gap:16px;font-weight:600;font-size:24px}
+.v6 .logo svg{width:32px;height:46px;color:#FF1A1A}
+.v6 .mono{font-family:Mono}
+.v6 .tl{right:120px;top:106px;font-size:20px;color:#8A8A8F}
+.v6 .tl b{color:#FF1A1A;font-weight:600}
+.v6 .k{left:120px;top:290px;font-size:24px;color:#FF1A1A;letter-spacing:.06em}
+.v6 h1{left:112px;top:320px;font-weight:800;font-size:150px;letter-spacing:-.05em;line-height:1}
+.v6 h1 span{color:transparent;-webkit-text-stroke:2px #F2F2F2}
+.v6 .figs{left:120px;top:560px;display:flex;gap:70px}
+.v6 .figs div{border-left:2px solid #FF1A1A;padding-left:20px}
+.v6 .figs b{display:block;font-size:58px;font-weight:700;letter-spacing:-.03em}
+.v6 .figs small{font-size:18px;color:#8A8A8F}
+.v6 .bars{left:120px;right:120px;bottom:120px;height:120px;display:flex;gap:6px;align-items:flex-end}
+.v6 .bars i{flex:1;border-radius:3px 3px 0 0}
+.v6 .barlbl{left:120px;right:120px;bottom:82px;display:flex;justify-content:space-between;font-size:15px;color:#6E6E73}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="sL" viewBox="0 0 100 142"><circle cx="50" cy="17" r="15" fill="currentColor"/><path d="M88 56H40Q24 56 24 72V76Q24 92 40 92H60Q76 92 76 108V112Q76 128 60 128H12" fill="none" stroke="currentColor" stroke-width="24"/></symbol>
+</defs></svg>
+
+<!-- 1 -->
+<div class="c v1" id="c1">
+  <div class="abs red"></div>
+  <div class="abs logo"><svg class="s"><use href="#sL"/></svg>Sparkasse<br>Leipzig</div>
+  <h1 class="abs">Nach–<br>haltig–<br>keit.</h1>
+  <div class="abs tag">Erkundungsauftrag · Klasse 2+5</div>
+  <div class="abs side">
+    <div class="big">17<i>.</i><br>2035<i>.</i></div>
+    <div>
+      <div class="row"><span>01</span><div>Ökologie<small>Umwelt und Klima schützen</small></div></div>
+      <div class="row" style="margin-top:28px"><span>02</span><div>Soziales<small>Chancengleichheit fördern</small></div></div>
+      <div class="row" style="margin-top:28px"><span>03</span><div>Wirtschaft<small>Ressourcen langfristig nutzen</small></div></div>
+    </div>
+  </div>
+  <svg class="abs leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20"/><path d="M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13"/></svg>
+</div>
+
+<!-- 2 -->
+<div class="c v2" id="c2">
+  <div class="abs frame"></div><div class="abs frame2"></div>
+  <div class="abs logo"><svg class="s"><use href="#sL"/></svg>Sparkasse Leipzig</div>
+  <div class="abs lbl">Erkundungsauftrag</div>
+  <h1 class="abs">Nachhaltigkeit</h1>
+  <div class="abs sub">Verantwortung, die wächst.</div>
+  <div class="abs meta">Klasse 2+5 <b>·</b> Leipzig</div>
+  <svg class="abs fern" id="fern" viewBox="0 0 820 960"></svg>
+</div>
+
+<!-- 3 -->
+<div class="c v3" id="c3">
+  <div class="abs l1">NACHHAL–</div>
+  <div class="abs l2">TIGKEIT</div>
+  <div class="abs dot"></div>
+  <div class="abs st2">Klasse 2+5</div>
+  <div class="abs st1">Erkundungsauftrag 🌱</div>
+  <div class="abs foot"><div class="logo"><svg class="s"><use href="#sL"/></svg>Sparkasse Leipzig</div><span>Ökologie — Soziales — Wirtschaft</span><span>2026</span></div>
+</div>
+
+<!-- 4 -->
+<div class="c v4" id="c4">
+  <div class="abs b b1"></div><div class="abs b b2"></div><div class="abs b b3"></div><div class="abs b b4"></div>
+  <div class="abs glass">
+    <svg class="s"><use href="#sL"/></svg>
+    <div class="lbl">Sparkasse Leipzig · Erkundungsauftrag</div>
+    <h1>Nachhaltigkeit</h1>
+    <p>Wie eine Bank Verantwortung für Morgen übernimmt.</p>
+    <div class="chips"><span>Klasse 2+5</span><span>🌿 Ökologie</span><span>🤝 Soziales</span><span>📈 Wirtschaft</span></div>
+  </div>
+</div>
+
+<!-- 5 -->
+<div class="c v5" id="c5">
+  <div class="abs sun"></div>
+  <div class="abs logo"><svg class="s"><use href="#sL"/></svg>Sparkasse Leipzig</div>
+  <div class="abs lbl">Erkundungsauftrag · Klasse 2+5</div>
+  <h1 class="abs">Nachhaltig<i>keit</i></h1>
+  <div class="abs sub">Für eine Region, die morgen noch lebenswert ist.</div>
+  <svg class="abs hills" viewBox="0 0 1920 720" preserveAspectRatio="none" id="hills"></svg>
+</div>
+
+<!-- 6 -->
+<div class="c v6" id="c6">
+  <div class="abs grid"></div>
+  <div class="abs logo"><svg class="s"><use href="#sL"/></svg>Sparkasse Leipzig</div>
+  <div class="abs tl mono">ERKUNDUNGSAUFTRAG <b>//</b> KLASSE 2+5</div>
+  <div class="abs k mono">&gt; status: in_progress</div>
+  <h1 class="abs">Nachhaltigkeit<span>.</span><br><span>in Zahlen</span></h1>
+  <div class="abs figs mono" style="top:690px">
+    <div><b>1,5 °C</b><small>Pariser Abkommen</small></div>
+    <div><b>2035</b><small>CO₂-neutraler Betrieb</small></div>
+    <div><b>3,8 Mio €</b><small>Fördermittel 2025</small></div>
+    <div><b>17</b><small>UN-Ziele</small></div>
+  </div>
+  <div class="abs bars" id="bars"></div>
+  <div class="abs barlbl mono"><span>SDG 01</span><span>SDG 17</span></div>
+</div>
+
+<script>
+// Farn (Strichzeichnung)
+(function(){const s=document.getElementById('fern');let h='';
+ const P=t=>[160+t*520+Math.sin(t*2.4)*60,940-t*880];
+ h+=`<path d="M${P(0)}`;for(let i=1;i<=60;i++)h+=` L${P(i/60)}`;h+='"/>';
+ for(let k=0;k<26;k++){const t=.06+k*.035;const [x,y]=P(t);const L=(200-k*6.2);for(const sd of [-1,1]){
+   const ang=sd>0?-20-k*.8:-150+k*.8;let g=`<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M0 0Q${L*.5} ${-L*.08} ${L} ${-L*.02}"/>`;
+   for(let j=1;j<9;j++){const u=j/9*L;const l=(L*.16)*(1-j/10);g+=`<path d="M${u} ${-u*.03}q${l*.3} ${-l} ${l*.9} ${-l*1.1}"/><path d="M${u} ${-u*.03}q${l*.3} ${l*.8} ${l*.9} ${l*.8}"/>`;}
+   h+=g+'</g>';}}
+ s.innerHTML=h;})();
+// Hügel + Skyline
+(function(){const s=document.getElementById('hills');
+ const sky=[[560,128,38],[600,112,34],[650,90,60],[720,70,18],[760,110,40],[820,60,16],[860,100,60],[935,30,22],[970,118,28],[1010,20,56],[1080,84,32],[1130,70,120],[1270,112,40]];
+ let sk='';sky.forEach(([x,y,w])=>{sk+=`M${x} 300V${y+150}h${w}V300Z`;});
+ s.innerHTML=`
+ <path d="M0 330C300 250 560 300 900 280S1500 200 1920 260V720H0Z" fill="#B9C9A0"/>
+ <path d="${sk}" fill="#5E7A52" transform="translate(0 -6)"/>
+ <path d="M0 420C380 330 700 400 1060 360S1600 300 1920 380V720H0Z" fill="#7FA06A" style="filter:drop-shadow(0 -10px 18px rgba(60,80,40,.25))"/>
+ <path d="M0 520C420 450 780 520 1180 480S1700 430 1920 500V720H0Z" fill="#4F7A45" style="filter:drop-shadow(0 -12px 20px rgba(30,50,20,.3))"/>
+ <path d="M0 620C460 560 900 630 1300 590S1760 560 1920 600V720H0Z" fill="#2E5233" style="filter:drop-shadow(0 -12px 20px rgba(20,40,15,.35))"/>`;})();
+// SDG-Balken
+(function(){const c=['#E5243B','#DDA63A','#4C9F38','#C5192D','#FF3A21','#26BDE2','#FCC30B','#A21942','#FD6925','#DD1367','#FD9D24','#BF8B2E','#3F7E44','#0A97D9','#56C02B','#00689D','#19486A'];
+ document.getElementById('bars').innerHTML=c.map((x,i)=>`<i style="background:${x};height:${30+((i*37)%70)}%"></i>`).join('');})();
+</script>
+</body></html>
