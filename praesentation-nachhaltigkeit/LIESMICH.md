@@ -1,6 +1,11 @@
 # Präsentation „Nachhaltigkeit – Erkundungsauftrag“
 
-## Starten
+## Welche Datei?
+- **`Nachhaltigkeit_Sparkasse_Leipzig.pptx`** – PowerPoint-Version (Folien mit sanften Überblendungen, ohne die Bewegungs-Animationen).
+- **`Nachhaltigkeit_Sparkasse_Leipzig.pdf`** – zum Ansehen, Drucken oder Verschicken.
+- **`index.html`** – die voll animierte Version mit Intro und Sound (empfohlen zum Präsentieren).
+
+## Animierte Version starten
 1. Den ganzen Ordner `praesentation-nachhaltigkeit` herunterladen.
 2. `index.html` doppelklicken (am besten in Chrome oder Edge).
 3. Auf **„Präsentation starten“** klicken → Vollbild + animiertes Sparkassen-Intro mit Sound.
