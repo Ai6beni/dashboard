@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');
+const F='file:///home/user/dashboard/praesentation-nachhaltigkeit/_src/fonts/plus-jakarta-sans-latin-600-normal.woff2';
+const P='M88 56H40Q24 56 24 72V76Q24 92 40 92H60Q76 92 76 108V112Q76 128 60 128H12';
+const G='<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF1A26"/><stop offset="1" stop-color="#C8000E"/></linearGradient><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>';
+const svg=(inner)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 140 182" width="420" height="546">${G}${inner}</svg>`;
+const body=`<path d="${P}" fill="none" stroke="#FF3040" stroke-width="28" filter="url(#gl)" opacity=".35"/><path d="${P}" fill="none" stroke="url(#g)" stroke-width="24"/>`;
+const dot=`<circle cx="50" cy="17" r="15" fill="url(#g)"/>`;
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:800,height:800},deviceScaleFactor:2});
+const shot=async(html,f)=>{await p.setContent(`<html><head><style>@font-face{font-family:J;src:url(${F})}html,body{margin:0;background:transparent}#x{display:inline-block}</style></head><body><div id="x">${html}</div></body></html>`);await p.waitForTimeout(300);await (await p.$('#x')).screenshot({path:f,omitBackground:true});};
+await shot(svg(body),'a/i_body.png');await shot(svg(dot),'a/i_dot.png');await shot(svg(body+dot),'a/i_full.png');
+await shot(`<div style="font:600 30px J;letter-spacing:.6em;text-transform:uppercase;color:#E6CD94;padding:10px 0 10px 18px;white-space:nowrap">Sparkasse Leipzig</div>`,'a/i_wm.png');
+await b.close();})();
